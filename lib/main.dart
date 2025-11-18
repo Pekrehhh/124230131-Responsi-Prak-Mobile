@@ -1,9 +1,9 @@
-import 'package:animequ/models/user_model.dart';
-import 'package:animequ/screen/detail_screen.dart';
+import 'package:shopeekw/models/user_model.dart';
+import 'package:shopeekw/screen/detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:animequ/controller/bottom_navigation.dart';
+import 'package:shopeekw/controller/bottom_navigation.dart';
 import 'screen/splash_screen.dart';
 import 'screen/register_screen.dart';
 import 'screen/login_screen.dart';
@@ -14,11 +14,11 @@ void main() async{
   Hive.registerAdapter(UserModelAdapter());
   await Hive.openBox<UserModel>('userBox');
 
-  runApp(const shopeekw());
+  runApp(const ShopeeKW());
 }
 
-class shopeekw extends StatelessWidget {
-  const shopeekw({super.key});
+class ShopeeKW extends StatelessWidget {
+  const ShopeeKW({super.key});
 
   @override
   Widget build(BuildContext context) {

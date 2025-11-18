@@ -13,7 +13,7 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
-  final CartService _CartService = CartService();
+  final CartService _cartService = CartService();
   final List<ProductModel> _cartProduct = [];
   bool _isLoading = true;
 
@@ -61,23 +61,23 @@ class _CartScreenState extends State<CartScreen> {
               : ListView.builder(
                   itemCount: _cartProduct.length,
                   itemBuilder: (context, index) {
-                    final Product = _cartProduct[index];
+                    final product = _cartProduct[index];
                     return ListTile(
                       leading: SizedBox(
                         width: 50,
                         height: 80,
                         child: Image.network(
-                          Product.imageUrl,
+                          product.imageUrl,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) => 
                             const Icon(Icons.broken_image, size: 40),
                         ),
                       ),
-                      title: Text(Product.title),
-                      subtitle: Text('Price: ${Product.price.toStringAsFixed(2)}'),
+                      title: Text(product.title),
+                      subtitle: Text('Price: ${product.price.toStringAsFixed(2)}'),
                       
                       onTap: () {
-                        Get.toNamed('/detail', arguments: Product);
+                        Get.toNamed('/detail', arguments: product);
                       },
                     );
                   },

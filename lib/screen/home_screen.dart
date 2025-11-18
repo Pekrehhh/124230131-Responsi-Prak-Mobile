@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _topProductFuture = _ProductService.fetchProduct();
+    _topProductFuture = ProductService.fetchProduct();
   }
 
   @override
@@ -39,31 +39,31 @@ class _HomeScreenState extends State<HomeScreen> {
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
             return const Center(child: Text('Tidak ada data Product.'));
           }
-          final ProductList = snapshot.data!;
+          final productList = snapshot.data!;
           
           return ListView.builder(
-            itemCount: ProductList.length,
+            itemCount: productList.length,
             itemBuilder: (context, index) {
-              final Product = ProductList[index];
+              final product = productList[index];
               return ListTile(
                 leading: SizedBox(
                   width: 50,
                   height: 80,
                   child: Image.network(
-                    Product.imageUrl,
+                    product.imageUrl,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => 
                       const Icon(Icons.broken_image, size: 40),
                   ),
                 ),
-                title: Text(Product.title, 
+                title: Text(product.title, 
                   maxLines: 2, 
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                subtitle: Text('Price: ${Product.price.toStringAsFixed(2)}'),
+                subtitle: Text('Price: ${product.price.toStringAsFixed(2)}'),
                 onTap: () {
-                  Get.toNamed('/detail', arguments: Product); 
+                  Get.toNamed('/detail', arguments: product); 
                 },
               );
             },

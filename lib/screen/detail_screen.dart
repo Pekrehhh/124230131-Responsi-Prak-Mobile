@@ -11,7 +11,7 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
-  final ProductModel Product = Get.arguments as ProductModel; 
+  final ProductModel product = Get.arguments as ProductModel; 
   final CartService _cartService = CartService();
   bool isCart = false;
 
@@ -22,14 +22,14 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   void _checkIfCart() async {
-    final status = await _cartService.isCart(Product.malId);
+    final status = await _cartService.isCart(product.malId);
     setState(() {
       isCart = status;
     });
   }
   
   void _toggleCart() async {
-    final status = await _cartService.toggleCart(Product);
+    final status = await _cartService.toggleCart(product);
     setState(() {
       isCart = status;
     });
@@ -37,7 +37,7 @@ class _DetailScreenState extends State<DetailScreen> {
     // Beri feedback ke user
     Get.snackbar(
       isCart ? 'Ditambahkan' : 'Dihapus',
-      isCart ? '${Product.title} ditambahkan ke Keranjang.' : '${Product.title} dihapus dari Keranjang.',
+      isCart ? '${product.title} ditambahkan ke Keranjang.' : '${product.title} dihapus dari Keranjang.',
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: isCart ? Colors.green : Colors.red,
       colorText: Colors.white,
@@ -54,7 +54,7 @@ class _DetailScreenState extends State<DetailScreen> {
             floating: true,
             pinned: true,
             title: Text(
-              Product.title,
+              product.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
@@ -89,7 +89,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8.0),
                         child: Image.network(
-                          Product.imageUrl,
+                          product.imageUrl,
                           fit: BoxFit.cover,
                           height: 300,
                           errorBuilder: (context, error, stackTrace) => 
@@ -105,7 +105,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       
                       // Nama Product
                       Text(
-                        Product.title,
+                        product.title,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                       ),
@@ -118,7 +118,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           const Icon(Icons.star, color: Colors.amber, size: 24),
                           const SizedBox(width: 8),
                           Text(
-                            'Price: ${Product.price.toStringAsFixed(2)}', 
+                            'Price: ${product.price.toStringAsFixed(2)}', 
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                         ],
@@ -137,7 +137,7 @@ class _DetailScreenState extends State<DetailScreen> {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              Product.desc, 
+                              product.desc, 
                               style: const TextStyle(fontSize: 16, height: 1.5),
                               textAlign: TextAlign.justify,
                             ),
