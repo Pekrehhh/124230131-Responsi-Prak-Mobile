@@ -13,24 +13,41 @@ class ProductModel {
     required this.desc,
   });
 
-  // Factory method untuk membuat objek ProductModel dari JSON API
   factory ProductModel.fromJson(Map<String, dynamic> json) {
-    // Handle both API format and stored format
+    final idRaw = json['mal_id'] ?? json['id'];
+    int parsedId;
+    if (idRaw is int) {
+      parsedId = idRaw;
+    } else if (idRaw is String) {
+      parsedId = int.tryParse(idRaw) ?? 0;
+    } else {
+      parsedId = 0;
+    }
+
+    final title = (json['title'] ?? json['name'] ?? '') as String;
+    final price = (json['price'] as num?)?.toDouble() ?? (json['cost'] as num?)?.toDouble() ?? 0.0;
+    
     String imageUrl = '';
-    if (json['images'] != null) {
-      // Format dari API
-      imageUrl = json['images']?['jpg']?['image_url'] ?? '';
+    if (json['image'] != null) {
+      imageUrl = json['image'] as String;
+    } else if (json['images'] != null && json['images'] is Map) {
+      try {
+        imageUrl = (json['images'] as Map)['jpg']?['image_url'] ?? '';
+      } catch (_) {
+        imageUrl = '';
+      }
     } else if (json['image_url'] != null) {
-      // Format dari stored data
       imageUrl = json['image_url'] as String;
     }
-    
+
+    final desc = (json['description'] ?? json['desc'] ?? '') as String;
+
     return ProductModel(
-      malId: json['mal_id'] as int,
-      title: json['title'] as String,
-      price: (json['price'] as num?)?.toDouble() ?? 0.0, // API Jikan menyimpan price sebagai dynamic/double/int
+      malId: parsedId,
+      title: title,
+      price: price,
       imageUrl: imageUrl,
-      desc: json['desc'] as String? ?? 'No desc available.',
+      desc: desc.isNotEmpty ? desc : 'No desc available.',
     );
   }
   

@@ -102,20 +102,18 @@ class _DetailScreenState extends State<DetailScreen> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      
-                      // Nama Product
+
                       Text(
                         product.title,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),
-                      
-                      // Rating dengan Star
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.star, color: Colors.amber, size: 24),
+                          const Icon(Icons.attach_money, color: Colors.amber, size: 24),
                           const SizedBox(width: 8),
                           Text(
                             'Price: ${product.price.toStringAsFixed(2)}', 
@@ -124,8 +122,7 @@ class _DetailScreenState extends State<DetailScreen> {
                         ],
                       ),
                       const Divider(height: 30),
-                      
-                      // Synopsis Section
+
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Column(
